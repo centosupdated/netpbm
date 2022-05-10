@@ -1,7 +1,7 @@
 Summary:         A library for handling different graphics file formats
 Name:            netpbm
 Version:         10.82.00
-Release:         6%{?dist}
+Release:         7%{?dist}
 # See copyright_summary for details
 License:         BSD and GPLv2 and IJG and MIT and Public Domain
 URL: http://netpbm.sourceforge.net/
@@ -33,6 +33,7 @@ Patch17:         netpbm-manual-pages.patch
 Patch18:         netpbm-annocheck.patch
 Patch19:	 netpbm-jasper.patch
 Patch20:	 netpbm-covscan.patch
+Patch21:	 netpbm-lib.patch
 
 BuildRequires:   libjpeg-devel, libpng-devel, libtiff-devel, flex, jbigkit-devel
 BuildRequires:   libX11-devel, perl-generators, python3, jasper-devel, libxml2-devel
@@ -215,12 +216,13 @@ popd
 %files
 %doc doc/copyright_summary doc/COPYRIGHT.PATENT doc/HISTORY README
 %license doc/GPL_LICENSE.txt
-%{_libdir}/lib*.so*
+%{_libdir}/lib*.so.*
 
 %files devel
 %dir %{_includedir}/netpbm
 %{_includedir}/netpbm/*.h
 %{_mandir}/man3/*
+%{_libdir}/lib*.so
 
 %files progs
 %{_bindir}/*
@@ -232,6 +234,9 @@ popd
 %doc userguide/*
 
 %changelog
+* Thu Jan 27 2022 Josef Ridky <jridky@redhat.com> - 10.82.00-7
+- fix libnetpbm library issue (#2029118)
+
 * Tue Dec 04 2018 Josef Ridky <jridky@redhat.com> - 10.82.00-6
 - fix covscan issues (#1602629)
 
